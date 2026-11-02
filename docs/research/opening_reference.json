@@ -1,0 +1,15 @@
+{
+  "recorded_date": "2026-11-01",
+  "record_type": "separate research history; not part of the Claude brief",
+  "title_as_supplied": "KEEP GAMBLING",
+  "steam_app_id": "3720460",
+  "url": "https://store.steampowered.com/app/3720460/KEEP_GAMBLING/",
+  "identity_source": "user-supplied URL",
+  "retrieval": {
+    "method": "Python urllib with TLS verification and inherited proxy",
+    "status": "unavailable",
+    "error": "Tunnel connection failed: 403 Forbidden"
+  },
+  "gameplay_content_verified": false,
+  "user_favorite_elements": "not yet specified"
+}

@@ -1,0 +1,144 @@
+{
+  "retrieved_date": "2026-11-01",
+  "timezone": "America/Indianapolis",
+  "method": "Python urllib with TLS verification and inherited proxy; retrieved files inspected locally; mutable branch URLs are identified by response SHA-256",
+  "sources": [
+    {
+      "id": "godot_license",
+      "url": "https://raw.githubusercontent.com/godotengine/godot/master/LICENSE.txt",
+      "status": 200,
+      "bytes": 1149,
+      "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+    },
+    {
+      "id": "godot_licenses_guide",
+      "url": "https://raw.githubusercontent.com/godotengine/godot-docs/master/about/complying_with_licenses.rst",
+      "status": 200,
+      "bytes": 6316,
+      "sha256": "c84e398cbc64de88ec276d1e25a756c26b83929656518c743965249dc45ea623"
+    },
+    {
+      "id": "godot_multiplayer",
+      "url": "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/networking/high_level_multiplayer.rst",
+      "status": 200,
+      "bytes": 31276,
+      "sha256": "d1a16af33adf07d8e7e6c9f6c0d71a967c5615b641dc1936c4d4ededfcc7a8e8"
+    },
+    {
+      "id": "godot_saves",
+      "url": "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/io/saving_games.rst",
+      "status": 200,
+      "bytes": 15094,
+      "sha256": "72d76eba8d389402a2939d4936026dd3fd3fe95adef74808e0cf64b7b0c9f27f"
+    },
+    {
+      "id": "godot_threading",
+      "url": "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/performance/thread_safe_apis.rst",
+      "status": 200,
+      "bytes": 6476,
+      "sha256": "578eaed11c56a2ae5ca5b82e54f078d906c6dd169a6c15f04252ef0822ba2c54"
+    },
+    {
+      "id": "godot_export",
+      "url": "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/export/exporting_for_windows.rst",
+      "status": 200,
+      "bytes": 4928,
+      "sha256": "1cc074bf1a15ebf63addb7043cf31f1505aefef91760d118e961b840e35ff4ac"
+    },
+    {
+      "id": "valve_networking",
+      "url": "https://raw.githubusercontent.com/ValveSoftware/GameNetworkingSockets/master/README.md",
+      "status": 200,
+      "bytes": 7883,
+      "sha256": "d5b6ec55293483cd1b24c8858a8a83424ef36442cd34093e9c19cf8151ec8a3e"
+    },
+    {
+      "id": "valve_networking_security",
+      "url": "https://raw.githubusercontent.com/ValveSoftware/GameNetworkingSockets/master/SECURITY.md",
+      "status": 200,
+      "bytes": 459,
+      "sha256": "48c50dc23ceba6819495e8bc803f526dc4be76fc41033be6e631792f5ac0a6d4"
+    },
+    {
+      "id": "owasp_validation",
+      "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Input_Validation_Cheat_Sheet.md",
+      "status": 200,
+      "bytes": 8239,
+      "sha256": "163390e3dcf5cc965aeac5e633692682403c08067a7f2ae54bdb49372e886810"
+    },
+    {
+      "id": "owasp_deserialization",
+      "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Deserialization_Cheat_Sheet.md",
+      "status": 200,
+      "bytes": 21987,
+      "sha256": "f25441070ffcd5664758dff186c7804b8cb42e81258b4133760af2eee57e5a09"
+    },
+    {
+      "id": "owasp_dependency",
+      "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.md",
+      "status": 200,
+      "bytes": 24725,
+      "sha256": "77e7a460c4072442d524394109125391317d61961db78c3cdc2dd771c006872a"
+    },
+    {
+      "id": "steam_onboarding",
+      "url": "https://partner.steamgames.com/doc/gettingstarted/onboarding",
+      "status": "unavailable",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "steam_review",
+      "url": "https://partner.steamgames.com/doc/store/review_process",
+      "status": "unavailable",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "steam_content",
+      "url": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey",
+      "status": "unavailable",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "steam_networking",
+      "url": "https://partner.steamgames.com/doc/features/multiplayer/networking",
+      "status": "unavailable",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "steam_cloud",
+      "url": "https://partner.steamgames.com/doc/features/cloud",
+      "status": "unavailable",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "steam_big_ambitions",
+      "url": "https://store.steampowered.com/app/1331550/Big_Ambitions/",
+      "status": "unavailable",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "steam_schedule_i",
+      "url": "https://store.steampowered.com/app/3164500/Schedule_I/",
+      "status": "unavailable",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "steam_tower_unite",
+      "url": "https://store.steampowered.com/app/394690/Tower_Unite/",
+      "status": "unavailable",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "steam_adventure_capitalist",
+      "url": "https://store.steampowered.com/app/346900/AdVenture_Capitalist/",
+      "status": "unavailable",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    },
+    {
+      "id": "steam_moving_out_2",
+      "url": "https://store.steampowered.com/app/1641700/Moving_Out_2/",
+      "status": "unavailable",
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>"
+    }
+  ]
+}
