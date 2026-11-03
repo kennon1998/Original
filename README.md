@@ -2,7 +2,9 @@
 
 A developing concept for a stylized co-op city game: start with a proposed $5 at a gas station, explore detailed first-person interiors, build businesses, and grow into a rocket company funding a mission to Mars.
 
-Current stage: game design, research, and preproduction. There is no playable game yet.
+This repository contains design records and Blender asset-building scripts. The local `BigCity/` directory contains a playable Unity gas-station prototype in a **separate Git repository**, ignored by this repository. Cloning this repository alone does not include the game.
+
+For Unity setup, component ownership, and automated checks, see [BigCity/README.md](BigCity/README.md) in a workspace that includes that checkout. Historical design documents below describe the earlier preproduction plans.
 
 ## Start here
 
