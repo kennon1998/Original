@@ -1,0 +1,3 @@
+Extract the ZIP and make the extracted folder available to Claude, then give Claude this prompt:
+
+Read START_HERE_CLAUDE.md in this Little City texture pack. Use its six surface-color textures and 24-label product sheet to build reusable Blender materials and apply them to the appropriate objects in my project. Match the supplied gas-station reference images, use the suggested physical scales, inspect 3 x 3 repeats, and preserve the original artwork. These are generated color prototypes, not complete Poly Haven PBR sets. Add and clearly identify any material maps or seam fixes needed for the actual scene. Save a new portable Blender version and show review renders. If no scene is available, make a separate material-preview scene and reusable materials first.

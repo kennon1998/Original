@@ -1,0 +1,205 @@
+{
+  "image": "little-city-fictional-product-labels-v1.png",
+  "width": 1536,
+  "height": 1024,
+  "columns": 6,
+  "rows": 4,
+  "total_designs": 24,
+  "indexing": "One-based row and column, viewed from the top-left.",
+  "status": "Fictional brand concepts and front-label art. Not 24 separate image files; not complete packaging wraps. Names are creative suggestions, not verified trademarks.",
+  "crop_note": "Grid positions identify labels, not exact UV rectangles. Inspect actual artwork boundaries; gutters and cell widths are not perfectly uniform.",
+  "labels": [
+    {
+      "id": "01",
+      "row": 1,
+      "column": 1,
+      "brand": "MILEMUNCH",
+      "product": "SALTED CHIPS",
+      "suggested_packaging": "snack bag"
+    },
+    {
+      "id": "02",
+      "row": 1,
+      "column": 2,
+      "brand": "TWISTY TIN",
+      "product": "PRETZELS",
+      "suggested_packaging": "snack bag or box"
+    },
+    {
+      "id": "03",
+      "row": 1,
+      "column": 3,
+      "brand": "CRUMB CABIN",
+      "product": "BUTTER COOKIES",
+      "suggested_packaging": "cookie box"
+    },
+    {
+      "id": "04",
+      "row": 1,
+      "column": 4,
+      "brand": "NIBBLET",
+      "product": "CHEESE PUFFS",
+      "suggested_packaging": "snack bag"
+    },
+    {
+      "id": "05",
+      "row": 1,
+      "column": 5,
+      "brand": "PEBBLE POP",
+      "product": "CARAMEL CORN",
+      "suggested_packaging": "snack bag"
+    },
+    {
+      "id": "06",
+      "row": 1,
+      "column": 6,
+      "brand": "TRAIL TALLY",
+      "product": "ROASTED PEANUTS",
+      "suggested_packaging": "snack bag or jar"
+    },
+    {
+      "id": "07",
+      "row": 2,
+      "column": 1,
+      "brand": "LANTERN OATS",
+      "product": "HONEY CEREAL",
+      "suggested_packaging": "cereal box"
+    },
+    {
+      "id": "08",
+      "row": 2,
+      "column": 2,
+      "brand": "MORNING RAIL",
+      "product": "GROUND COFFEE",
+      "suggested_packaging": "coffee tin or bag"
+    },
+    {
+      "id": "09",
+      "row": 2,
+      "column": 3,
+      "brand": "SPOONFIELD",
+      "product": "TOMATO SOUP",
+      "suggested_packaging": "food can"
+    },
+    {
+      "id": "10",
+      "row": 2,
+      "column": 4,
+      "brand": "KETTLE PATCH",
+      "product": "BAKED BEANS",
+      "suggested_packaging": "food can"
+    },
+    {
+      "id": "11",
+      "row": 2,
+      "column": 5,
+      "brand": "PANTRY ORBIT",
+      "product": "MACARONI",
+      "suggested_packaging": "pasta box"
+    },
+    {
+      "id": "12",
+      "row": 2,
+      "column": 6,
+      "brand": "BRAMBLE JAR",
+      "product": "STRAWBERRY JAM",
+      "suggested_packaging": "jar"
+    },
+    {
+      "id": "13",
+      "row": 3,
+      "column": 1,
+      "brand": "DUSK FIZZ",
+      "product": "COLA",
+      "suggested_packaging": "drink can or bottle"
+    },
+    {
+      "id": "14",
+      "row": 3,
+      "column": 2,
+      "brand": "ORCHARD LOOP",
+      "product": "ORANGE DRINK",
+      "suggested_packaging": "drink bottle"
+    },
+    {
+      "id": "15",
+      "row": 3,
+      "column": 3,
+      "brand": "PINEWELL",
+      "product": "SPRING WATER",
+      "suggested_packaging": "water bottle"
+    },
+    {
+      "id": "16",
+      "row": 3,
+      "column": 4,
+      "brand": "MILESPARK",
+      "product": "ENERGY DRINK",
+      "suggested_packaging": "drink can"
+    },
+    {
+      "id": "17",
+      "row": 3,
+      "column": 5,
+      "brand": "MEADOW SIP",
+      "product": "WHOLE MILK",
+      "suggested_packaging": "milk carton or bottle"
+    },
+    {
+      "id": "18",
+      "row": 3,
+      "column": 6,
+      "brand": "SUNPORCH",
+      "product": "LEMON TEA",
+      "suggested_packaging": "drink bottle"
+    },
+    {
+      "id": "19",
+      "row": 4,
+      "column": 1,
+      "brand": "CLEAN COVE",
+      "product": "DISH SOAP",
+      "suggested_packaging": "soap bottle"
+    },
+    {
+      "id": "20",
+      "row": 4,
+      "column": 2,
+      "brand": "SOFT STACK",
+      "product": "PAPER TOWELS",
+      "suggested_packaging": "paper-towel multipack"
+    },
+    {
+      "id": "21",
+      "row": 4,
+      "column": 3,
+      "brand": "THREADDAY",
+      "product": "LAUNDRY SOAP",
+      "suggested_packaging": "detergent box or bottle"
+    },
+    {
+      "id": "22",
+      "row": 4,
+      "column": 4,
+      "brand": "GEARMILE",
+      "product": "MOTOR OIL",
+      "suggested_packaging": "oil bottle"
+    },
+    {
+      "id": "23",
+      "row": 4,
+      "column": 5,
+      "brand": "CLEAR TURN",
+      "product": "WASHER FLUID",
+      "suggested_packaging": "fluid jug"
+    },
+    {
+      "id": "24",
+      "row": 4,
+      "column": 6,
+      "brand": "DUSTDOWN",
+      "product": "ALL-PURPOSE CLEANER",
+      "suggested_packaging": "spray bottle"
+    }
+  ]
+}
