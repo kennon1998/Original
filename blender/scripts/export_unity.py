@@ -4,6 +4,8 @@ Unity coordinates: x = Blender x, z = Blender y, y = Blender z (the imported mod
 import ast, importlib, os, struct
 import bmesh, random, math, shutil
 import bpy
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 COLS = ["GS_Site", "GS_Store_Shell", "GS_Canopy_Pumps", "GS_Interior", "GS_Neighborhood", "GS_Terrain"]
 SKIP = {"Terrain_Weeds", "Terrain_Lawn", "Pavement_Weed_Emitter"}
@@ -203,6 +205,31 @@ def game_tree(name, seed, scale):
     return out
 
 
+PAVED = ("Lot_Asphalt", "Lot_Curbs", "Asphalt_Patches", "Rear_Gravel", "Roads", "Sidewalks", "Streets_", "Driveways_", "Store_Pad", "Pump_Island", "Walkway_Curb", "Tactile")
+PLANT_SPREAD = .35       # a plant this close to paving would hang over it
+
+
+def off_pavement_filter():
+    """Returns a test for placement rows (x, height, y, yaw, scale): True when the plant and its spread stay off all paving."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    trees = []
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.name.startswith(PAVED):
+            ev = o.evaluated_get(dg)
+            me = ev.to_mesh()
+            if me.polygons:
+                trees.append(BVHTree.FromPolygons([o.matrix_world @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons]))
+            ev.to_mesh_clear()
+    down = Vector((0, 0, -1))
+    def keep(row):
+        for dx, dy in ((0, 0), (PLANT_SPREAD, 0), (-PLANT_SPREAD, 0), (0, PLANT_SPREAD), (0, -PLANT_SPREAD)):
+            start = Vector((row[0] + dx, row[2] + dy, 60))
+            if any(t.ray_cast(start, down)[0] is not None for t in trees):
+                return False
+        return True
+    return keep
+
+
 def run(unity_root, project_root, lawn_keep=.35):
     for sub in ("Models", "Textures", "Materials", "Scenes", "Editor", "Scripts", "Data"):
         os.makedirs(os.path.join(unity_root, sub), exist_ok=True)
@@ -301,6 +328,8 @@ def run(unity_root, project_root, lawn_keep=.35):
         mw = inst.matrix_world
         loc, rot, sc = mw.decompose()
         buckets.setdefault(name, []).append((loc.x, loc.z, loc.y, math.degrees(rot.to_euler().z), sc.x))
+    keep = off_pavement_filter()
+    buckets = {name: [r for r in rows if keep(r)] for name, rows in buckets.items()}
     meshes_ = ("GameTree_A", "GameTree_B", "GameTree_C")
     tree_list = sorted((o for o in bpy.data.collections["GS_Context"].objects if o.name.startswith("Tree_")), key=lambda q: q.name)
     for i, o in enumerate(tree_list):

@@ -340,15 +340,14 @@ def make_proto(name):
 PLAN = {
     ("Shelf_Gondola_1", -1): ["chips", "snacks", "nuts"],
     ("Shelf_Gondola_1", 1): ["chips", "cookies", "nuts"],
-    ("Shelf_Gondola_2", -1): ["cereal", "pasta", "pantry_top"],
+    ("Shelf_Gondola_2", -1): ["pasta", "cereal", "pantry_top"],
     ("Shelf_Gondola_2", 1): ["canned", "canned", "pantry_top"],
-    ("Shelf_Gondola_3", -1): ["paper", "laundry", "clean"],
+    ("Shelf_Gondola_3", -1): ["laundry", "clean", "paper"],
     ("Shelf_Gondola_3", 1): ["auto", "auto", "clean"],
     ("Wall_Back_Shelf", 1): ["cookies", "nuts", "snacks", "pantry_top"],
 }
-COOLER_PLAN = [["milk", "water", "soda", "soda"], ["soda", "soda", "energy", "energy"], ["water", "soda", "energy", "energy"],
-               ["soda", "water", "soda", "water"], ["energy", "soda", "water", "soda"], ["milk", "water", "water", "soda"],
-               ["soda", "energy", "soda", "energy"], ["water", "soda", "soda", "energy"]]
+# One category per door, the way a store's cooler wall reads: milk, then water, then soda, then energy
+COOLER_PLAN = [["milk"] * 4, ["water"] * 4, ["water"] * 4, ["soda"] * 4, ["soda"] * 4, ["soda"] * 4, ["energy"] * 4, ["energy"] * 4]
 
 
 class Merge:
@@ -382,33 +381,29 @@ class Merge:
         return o
 
 
-def fill(M, P_by, slot, cats, rows_max=2, sparse=.42):
-    """Faces products in small groups with real gaps, so shelves look lived-in rather than packed."""
+def fill(M, P_by, slot, cats, rows_max=2):
+    """Faces a shelf the way a store does: each product in its own block, shoulder to shoulder, pulled to the shelf edge."""
     start, along, front, L, depth, hmax, z = slot
-    s = random.uniform(.01, .12)
-    while s < L - .05:
-        fit = [c for c in cats if P_by[c].h <= hmax]
-        if not fit:
-            return
-        P = P_by[random.choice(fit)]
-        for _ in range(random.randint(2, 4)):
-            if s + P.w > L:
-                return
-            rows = max(1, min(rows_max, int(depth / P.d)))
-            if random.random() < sparse * .6:
-                rows = 1
-            pull = random.uniform(0, .05) if rows_max > 1 else 0     # some items sit back from the shelf edge
+    fit = [c for c in cats if P_by[c].h <= hmax]
+    if not fit:
+        return
+    block = L / len(fit)
+    yaw0 = math.atan2(front[1], front[0])
+    for b, name in enumerate(fit):
+        P = P_by[name]
+        facings = max(1, int(block / (P.w + .004)))
+        pitch = block / facings
+        small = P.w < .09      # small tins and bottles stack instead of going deep, which keeps the mesh light
+        rows = 1 if small else max(1, min(rows_max, int(depth / P.d)))
+        stacks = 2 if small and P.h * 2 <= hmax else 1
+        for f in range(facings):
+            s = b * block + (f + .5) * pitch
             for r in range(rows):
-                yaw = math.atan2(front[1], front[0]) + random.gauss(0, .05)
-                dep = P.d / 2 + r * P.d + pull
-                cx = start[0] + along[0] * (s + P.w / 2) - front[0] * dep
-                cy = start[1] + along[1] * (s + P.w / 2) - front[1] * dep
-                M.add(P, (cx, cy, z), yaw)
-                if P.stack and P.h * 2 <= hmax and random.random() < .6:
-                    M.add(P, (cx, cy, z + P.h), yaw + random.gauss(0, .06))
-            s += P.w + random.uniform(.003, .012)
-        if random.random() < sparse:
-            s += random.uniform(.08, .42)
+                dep = P.d / 2 + r * P.d + .004
+                cx = start[0] + along[0] * s - front[0] * dep
+                cy = start[1] + along[1] * s - front[1] * dep
+                for level in range(stacks):
+                    M.add(P, (cx, cy, z + level * P.h), yaw0 + random.gauss(0, .012))
 
 
 def build_products(project_root, atlas_path):
@@ -450,11 +445,11 @@ def build_products(project_root, atlas_path):
         st = random.getstate()
         for x0, y0, y1, z, hmax in sorted(rows)[:2]:
             random.seed(d_i * 100 + z_i * 10)
-            fill(M("Coolers"), protos, ((x0, y1), (0, -1), (-1, 0), y1 - y0, .17, hmax, z), cats, rows_max=1, sparse=.2)
+            fill(M("Coolers"), protos, ((x0, y1), (0, -1), (-1, 0), y1 - y0, .17, hmax, z), cats, rows_max=1)
         random.setstate(st)
 
     for x0, x1, ya, yb, z in RACK_SLOTS:
-        fill(M("Snack_Rack"), protos, ((x0, ya), (1, 0), (0, -1), x1 - x0, yb - ya, .21, z), CATEGORY_SKUS["nuts"], rows_max=1, sparse=.15)
+        fill(M("Snack_Rack"), protos, ((x0, ya), (1, 0), (0, -1), x1 - x0, yb - ya, .21, z), CATEGORY_SKUS["nuts"], rows_max=1)
 
     tk = M("Tickets_And_Flyer")
     tnames = ["t_lucky", "t_rent", "t_oops", "t_teeth", "t_maybe"]
