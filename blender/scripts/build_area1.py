@@ -12,6 +12,8 @@ UNITY = os.path.join(ROOT, "BigCity", "Assets", "GasStation")
 
 # Must match Area1Border.cs
 BORDER = dict(x0=-124.0, x1=49.0, y0=-46.0, y1=147.0)    # the whole neighbourhood, with its streets
+# The fence itself, counter-clockwise, with a notch taking in Fries in Bag. Must match Area1Border.cs
+BORDER_PATH = [(-124.0, -46.0), (-67.0, -46.0), (-67.0, -112.0), (-4.0, -112.0), (-4.0, -46.0), (49.0, -46.0), (49.0, 147.0), (-124.0, 147.0)]
 WEST_FENCE_MAX_X = -26.0     # clears House_09's deck stairs, which reach x = -26.9
 DITCH_CLEARANCE = 2.0
 WEST_FENCE_Y = (-29.0, 41.0)
@@ -225,15 +227,13 @@ def text_mesh(k, body, size, origin, right, mat, font=None):
 def border(g):
     """Temporary steel site fencing on concrete feet, signed every sixth panel on the inward face."""
     k = Kit()
-    x0, x1, y0, y1 = BORDER["x0"], BORDER["x1"], BORDER["y0"], BORDER["y1"]
-    centre = Vector(((x0 + x1) / 2, (y0 + y1) / 2, 0))
     panels = 0
-    for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+    for a, b in zip(BORDER_PATH, BORDER_PATH[1:] + BORDER_PATH[:1]):
         a, b = Vector((*a, 0)), Vector((*b, 0))
         ln = (b - a).length
         d = (b - a).normalized()
         n = Vector((-d.y, d.x, 0))
-        inward = n if n.dot(centre - a) > 0 else -n
+        inward = n      # the path runs counter-clockwise, so its left is always inside
         count = round(ln / 2.5)
         w = ln / count
         for i in range(count):

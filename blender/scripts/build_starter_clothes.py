@@ -271,7 +271,7 @@ def paint_shirt(style, torso_paint, sleeve_paint):
         y = int((1 - v_b) * S)
         a[y:y + 5, x_a:x_b, :3] *= .6
     # Drawstrings
-    for side in (-1, 1):
+    for side in (() if style.get("real_strings") else (-1, 1)):
         uu, top = in_region(TORSO, .5 + side * .045, .98)
         _, bot = in_region(TORSO, .5, .68)
         x = int(uu * S)
@@ -286,9 +286,9 @@ def paint_shirt(style, torso_paint, sleeve_paint):
     for r in (() if style.get("clean") else (SLEEVE_L, SLEEVE_R)):
         u0, v0 = in_region(r, .36, .42)
         u1, v1 = in_region(r, .64, .62)
-        stamp_rect(a, u0, u1, v0, v1, style["patch"], rng, np.array((.82, .77, .62), dtype=np.float32))
+        stamp_rect(a, u0, u1, v0, v1, style["patch"], rng, np.array(style.get("stitch", (.82, .77, .62)), dtype=np.float32))
     # Torn holes showing the tee or skin beneath, with a dark inner edge and pale thread around it
-    tee_tone = np.array((.74, .69, .56), dtype=np.float32)
+    tee_tone = np.array(style.get("hole_tone", (.74, .69, .56)), dtype=np.float32)
     holes = [(q, r, 2048 * .4 / 1.05, 2048 * .5 / .5, tee_tone) for q, r in torso_paint] + [(q, r, 2048 * .195 / .34, 2048 * .24 / .27, np.array((.70, .50, .40), dtype=np.float32)) for q, r in sleeve_paint]
     for (reg, nu, nv), r, su, sv, under in holes:
         u, v = to_region(reg, nu, nv)
